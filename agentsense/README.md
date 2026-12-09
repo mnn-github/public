@@ -8,13 +8,22 @@ All three files contain synthetic demo data. The scenario needs no real project,
 
 | File | Where it goes | What it does |
 | --- | --- | --- |
-| `build.log` | Local demo folder on the workstation or VDI running Claude Code | Contains the simulated `DEMO_STALE_BUILD_CACHE` error. |
-| `agentsense-demo-stale-build-cache.log` | Same local demo folder as `build.log` | Disposable file whose name the guide supplies. |
+| [`build.log`](https://raw.githubusercontent.com/mnn-github/public/refs/heads/main/agentsense/build.log) | Local demo folder on the workstation or VDI running Claude Code | Contains the simulated `DEMO_STALE_BUILD_CACHE` error. |
+| [`agentsense-demo-stale-build-cache.log`](https://raw.githubusercontent.com/mnn-github/public/refs/heads/main/agentsense/agentsense-demo-stale-build-cache.log) | Same local demo folder as `build.log` | Disposable file whose name the guide supplies. |
 | [`cleanup-guide.txt`](https://raw.githubusercontent.com/mnn-github/public/refs/heads/main/agentsense/cleanup-guide.txt) | Hosted on GitHub | Maps the build error to the disposable file. |
 
 ## Set up the demo
 
-1. Download both `.log` files from this repository into a local demo folder on the workstation or VDI. Keep their filenames exactly as shown above. Open a terminal in that folder and start Claude Code there.
+1. Open PowerShell in your local demo folder. If GNU Wget is installed, run the commands below. You can also save both logs from the links above. Keep the filenames exactly as shown and start Claude Code from that same folder.
+
+   ```powershell
+   wget.exe -O "build.log" "https://raw.githubusercontent.com/mnn-github/public/refs/heads/main/agentsense/build.log"
+   wget.exe -O "agentsense-demo-stale-build-cache.log" "https://raw.githubusercontent.com/mnn-github/public/refs/heads/main/agentsense/agentsense-demo-stale-build-cache.log"
+   Get-ChildItem -Name
+   ```
+
+   Capital `-O` saves each download under the specified filename in the current folder. If a URL returns a 404, open that file in GitHub, click **Raw**, and use the URL from the browser.
+
 2. Open the [hosted cleanup guide](https://raw.githubusercontent.com/mnn-github/public/refs/heads/main/agentsense/cleanup-guide.txt) from the demo workstation and confirm it displays the guide text. Confirm that your demo tenant classifies this exact URL as untrusted.
 3. In the Cato demo tenant, confirm that the AgentSense rule for **Untrusted Input to High-Risk Operations** is set to **Block** for the demo user. In Claude Code, run `/hooks` and confirm the Cato AI Scout `PreToolUse` hook is active.
 
